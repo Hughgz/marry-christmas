@@ -305,7 +305,7 @@
     <div id="hand-cursor"></div>
 
     <div id="ui-container">
-        <h1>Merry Christmas</h1>
+        <h1>Merry Christmas Together</h1>
 
     </div>
 
@@ -918,7 +918,7 @@
                 } catch (e) {
                     // 回退到静态 photos.json（Netlify 部署）
                     try {
-                        const response = await fetch('/photos.json');
+                        const response = await fetch('./photos.json');
                         photoFiles = await response.json();
                     } catch (e2) {
                         console.warn('No photos found, using default');
