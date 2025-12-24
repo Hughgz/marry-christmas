@@ -305,7 +305,7 @@
     <div id="hand-cursor"></div>
 
     <div id="ui-container">
-        <h1>Merry Christmas Together</h1>
+        <h1>Merry Christmas - Together</h1>
 
     </div>
 
@@ -908,23 +908,16 @@
                     img.src = url;
                 });
 
-                // 从 API 或静态文件获取照片列表
+                // 从静态文件获取照片列表（GitHub Pages 兼容）
                 let photoFiles = [];
                 try {
-                    // 先尝试 API（本地开发服务器）
-                    let response = await fetch('/api/photos');
-                    if (!response.ok) throw new Error('API not available');
+                    const response = await fetch('./photos.json');
+                    if (!response.ok) throw new Error('Failed to load photos.json');
                     photoFiles = await response.json();
-                } catch (e) {
-                    // 回退到静态 photos.json（Netlify 部署）
-                    try {
-                        const response = await fetch('./photos.json');
-                        photoFiles = await response.json();
-                    } catch (e2) {
-                        console.warn('No photos found, using default');
-                        this.addDefaultPhoto();
-                        return;
-                    }
+                } catch (e2) {
+                    console.warn('No photos found, using default');
+                    this.addDefaultPhoto();
+                    return;
                 }
                 console.log(`📷 Found ${photoFiles.length} photos`);
 
@@ -2600,7 +2593,8 @@
                     if (modelGesture === 'Thumb_Up') {
                         if (app.gestureEffects) {
                             app.gestureEffects.triggerThumbUp(STATE.mode);
-                            document.getElementById('debug-mode').innerHTML = `Effect: 👍 ${STATE.mode === 'TREE' ? '🌈 彩虹螺旋' : STATE.mode === 'SCATTER' ? '✨ 彩虹闪烁' : '🎉 点赞'}<br>Mode: ${STATE.mode}`;
+                            const debugEl = document.getElementById('debug-mode');
+                            if (debugEl) debugEl.innerHTML = `Effect: 👍 ${STATE.mode === 'TREE' ? '🌈 彩虹螺旋' : STATE.mode === 'SCATTER' ? '✨ 彩虹闪烁' : '🎉 点赞'}<br>Mode: ${STATE.mode}`;
                         }
                     }
 
@@ -2608,7 +2602,8 @@
                     if (modelGesture === 'Victory') {
                         if (app.gestureEffects) {
                             app.gestureEffects.triggerVictory(STATE.mode);
-                            document.getElementById('debug-mode').innerHTML = `Effect: ✌️ ${STATE.mode === 'TREE' ? '⚡ 双光束' : STATE.mode === 'SCATTER' ? '💫 分裂旋转' : '🔮 胜利光芒'}<br>Mode: ${STATE.mode}`;
+                            const debugEl = document.getElementById('debug-mode');
+                            if (debugEl) debugEl.innerHTML = `Effect: ✌️ ${STATE.mode === 'TREE' ? '⚡ 双光束' : STATE.mode === 'SCATTER' ? '💫 分裂旋转' : '🔮 胜利光芒'}<br>Mode: ${STATE.mode}`;
                         }
                     }
 
@@ -2616,7 +2611,8 @@
                     if (modelGesture === 'Thumb_Down') {
                         if (app.gestureEffects) {
                             app.gestureEffects.triggerThumbDown(STATE.mode);
-                            document.getElementById('debug-mode').innerHTML = `Effect: 👎 ${STATE.mode === 'TREE' ? '❄️ 冰雪风暴' : STATE.mode === 'SCATTER' ? '🌨️ 雪幕' : '🧊 冷光'}<br>Mode: ${STATE.mode}`;
+                            const debugEl = document.getElementById('debug-mode');
+                            if (debugEl) debugEl.innerHTML = `Effect: 👎 ${STATE.mode === 'TREE' ? '❄️ 冰雪风暴' : STATE.mode === 'SCATTER' ? '🌨️ 雪幕' : '🧊 冷光'}<br>Mode: ${STATE.mode}`;
                         }
                     }
 
@@ -2690,11 +2686,13 @@
                     }
 
                     const gestureNames = { 'FOCUS': '🤏 Focus', 'TREE': '✊ Fist', 'SCATTER': '🖐️ Open' };
-                    document.getElementById('debug-mode').innerHTML = `Mode: ${STATE.mode}\u003cbr\u003eGesture: ${modelGesture}`;
+                    const debugEl = document.getElementById('debug-mode');
+                    if (debugEl) debugEl.innerHTML = `Mode: ${STATE.mode}\u003cbr\u003eGesture: ${modelGesture}`;
                 }
 
                 // 实时显示检测到的手势（调试用）
-                document.getElementById('gesture-name').innerText = modelGesture;
+                const gestureEl = document.getElementById('gesture-name');
+                if (gestureEl) gestureEl.innerText = modelGesture;
             }
         }
 
@@ -2918,7 +2916,8 @@
                         STATE.lastModeChangeTime = now;
                         if (STATE.mode === 'FOCUS') STATE.targetPhoto = this.particles.pickRandomPhoto();
                         const names = { 'TREE': '✊ Tree', 'SCATTER': '🖐️ Scatter', 'FOCUS': '🤏 Focus' };
-                        document.getElementById('debug-mode').innerHTML = `Mode: ${STATE.mode}<br>${names[STATE.mode]}`;
+                        const debugEl = document.getElementById('debug-mode');
+                        if (debugEl) debugEl.innerHTML = `Mode: ${STATE.mode}<br>${names[STATE.mode]}`;
                     }
                     e.preventDefault();
                 }, { passive: false });
@@ -2932,7 +2931,8 @@
                         STATE.lastModeChangeTime = now;
                         if (STATE.mode === 'FOCUS') STATE.targetPhoto = this.particles.pickRandomPhoto();
                         const names = { 'TREE': '✊ Tree', 'SCATTER': '🖐️ Scatter', 'FOCUS': '🤏 Focus' };
-                        document.getElementById('debug-mode').innerHTML = `Mode: ${STATE.mode}<br>${names[STATE.mode]}`;
+                        const debugEl = document.getElementById('debug-mode');
+                        if (debugEl) debugEl.innerHTML = `Mode: ${STATE.mode}<br>${names[STATE.mode]}`;
                     }
                 });
                 // Avoid per-frame bind allocations
@@ -2975,7 +2975,8 @@
                     STATE.lastModeChangeTime = now;
                     if (mode === 'FOCUS') STATE.targetPhoto = this.particles.pickRandomPhoto();
                     const names = { 'TREE': '✊', 'SCATTER': '🖐️', 'FOCUS': '🤏' };
-                    document.getElementById('debug-mode').innerHTML = `Mode: ${mode}<br>Key: ${names[mode]}`;
+                    const debugEl = document.getElementById('debug-mode');
+                    if (debugEl) debugEl.innerHTML = `Mode: ${mode}<br>Key: ${names[mode]}`;
                 }
             }
             onWindowResize() {
@@ -3197,8 +3198,11 @@
         window.startMouseOnly = function () {
             document.getElementById('tutorial-overlay').style.display = 'none';
             try { audio.arm(); audio.start(); } catch { }
-            document.getElementById('ai-status').innerHTML = '鼠标模式 | Mouse Mode';
-            document.getElementById('ai-status').style.color = '#aaa';
+            const aiStatusEl = document.getElementById('ai-status');
+            if (aiStatusEl) {
+                aiStatusEl.innerHTML = '鼠标模式 | Mouse Mode';
+                aiStatusEl.style.color = '#aaa';
+            }
             // 显示提示面板
             document.getElementById('hint-panel').style.display = 'block';
         };
